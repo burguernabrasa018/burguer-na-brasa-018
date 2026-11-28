@@ -1,0 +1,13 @@
+BURGUER NA BRASA 018 - ATUALIZAÇÃO COM PEDIDOS PELO WHATSAPP
+
+Esta versão inclui carrinho de compras, quantidades, dados do cliente e envio do pedido pelo WhatsApp (18) 99790-7179.
+
+IMPORTANTE: os produtos exibidos na página inicial são sugestões ilustrativas que já estavam no site. Os preços não foram informados e, por isso, o cliente é avisado para confirmar valores e disponibilidade diretamente pelo WhatsApp. Não são calculados totais fictícios.
+
+PUBLICAÇÃO NO CLOUDFLARE PAGES:
+1. Extraia este ZIP.
+2. Abra a pasta burguer_na_brasa_018_site.
+3. No Cloudflare, envie a pasta burguer_na_brasa_018_site inteira pelo Upload assets.
+4. Aguarde o status de implantação como Sucesso.
+
+Não envie apenas os arquivos soltos; selecione a pasta que contém diretamente index.html, style.css, script.js e assets.
