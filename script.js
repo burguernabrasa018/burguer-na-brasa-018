@@ -1,4 +1,4 @@
-// BURGUER NA BRASA 018 — navegação, WhatsApp e ampliação das fotos
+// BURGUER NA BRASA 018 — navegação, WhatsApp e animações leves
 const WHATSAPP_NUMBER = "5518997907179";
 const year = document.getElementById("year");
 if (year) year.textContent = new Date().getFullYear();
@@ -20,17 +20,18 @@ const message = "Olá! Vim pelo site da BURGUER NA BRASA 018 e gostaria de fazer
 const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 document.querySelectorAll("#whatsapp-link, #floating-whats").forEach(link => link.href = whatsappUrl);
 
-const lightbox = document.getElementById("photo-lightbox");
-const lightboxImage = lightbox?.querySelector("img");
-const closeLightbox = () => { if (lightbox?.open) lightbox.close(); };
-document.querySelectorAll(".photo-open").forEach(button => {
-  button.addEventListener("click", () => {
-    const image = button.querySelector("img");
-    if (!image || !lightbox || !lightboxImage) return;
-    lightboxImage.src = image.currentSrc || image.src;
-    lightboxImage.alt = image.alt;
-    lightbox.showModal();
-  });
-});
-lightbox?.querySelector(".lightbox-close")?.addEventListener("click", closeLightbox);
-lightbox?.addEventListener("click", event => { if (event.target === lightbox) closeLightbox(); });
+// Animações discretas ao entrar na tela, respeitando a preferência por movimento reduzido.
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (!reduceMotion && "IntersectionObserver" in window) {
+  const revealItems = document.querySelectorAll(".section-head, .food-card, .food-photo, .feature-copy, .gallery-band, .order-inner, .about, .trust-card, .location-card");
+  revealItems.forEach(item => item.classList.add("reveal"));
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealItems.forEach(item => observer.observe(item));
+}
